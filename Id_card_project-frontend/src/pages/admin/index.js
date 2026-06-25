@@ -1,0 +1,9 @@
+export { default as Dashboard } from './Dashboard';
+export { default as Students } from './Students';
+export { default as Organizations } from './Organizations';
+export { default as GenerateLinks } from './GenerateLinks';
+export { default as IDCardsPage } from './IDCardsPage';
+export { default as BulkUpload } from './BulkUpload';
+export { default as UserRoles } from './UserRoles';
+export { default as Settings } from './Settings';
+export { default as TemplateEditor } from './TemplateEditor';

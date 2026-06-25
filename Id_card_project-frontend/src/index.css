@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  --navy: #1e2a4a;
+  --navy-mid: #2E3760;
+  --navy-soft: #3a4575;
+  --gold: #c9a84c;
+  --gold-light: #F0C060;
+  --gold-pale: #FDF6E3;
+  --gold-hover: #b8960a;
+  --cream: #f0ede5;
+  --bg: #F4F1EB;
+  --surface: #ffffff;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --border: #e5e0d0;
+  --cream-dark: #e8e3d8;
+  --white: #ffffff;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: #1a1a2e; }
+
+/* ── FLIP CARD ── */
+.flip-card { perspective: 1200px; }
+.flip-card-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform 0.7s cubic-bezier(0.4,0.2,0.2,1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px; overflow: hidden;
+}
+.flip-card-back { transform: rotateY(180deg); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: #ccc5b5; border-radius: 3px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fade-up { animation: fadeUp 0.45s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+.delay-3 { animation-delay: 180ms; }
+.delay-4 { animation-delay: 240ms; }
+
+/* Sidebar active nav item */
+.nav-active {
+  background: rgba(201,168,76,0.15);
+  color: var(--gold) !important;
+  border-left: 3px solid var(--gold);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PRINT STYLES — A4 optimized layout
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Print grid structure (always present but only visible in print) ── */
+.print-page {
+  display: none; /* hidden on screen, shown in print */
+}
+
+/* ── Print media query ── */
+@media print {
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only the print area */
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+
+  .print-area {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    margin: 0;
+    background: white;
+  }
+
+  /* Hide all screen-only elements */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Show print pages */
+  .print-page {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    page-break-after: always;
+    page-break-inside: avoid;
+    overflow: hidden;
+    background: white;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Hide the interactive card grid during printing */
+  .print-area > .grid {
+    display: none !important;
+  }
+
+  /* Remove shadows and decorative borders during print */
+  .shadow-sm, .shadow-md, .shadow-lg, .shadow-2xl {
+    box-shadow: none !important;
+  }
+
+  /* Ensure card images print */
+  img {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Force backgrounds to print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* ── Screen-only print page preview (shown via JS when not actually printing) ── */
+@media screen {
+  .print-page {
+    display: none;
+  }
+}
